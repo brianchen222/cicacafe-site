@@ -461,7 +461,7 @@ function wine(c,r,t,s,prog,map,colors){ /* prog 0..1 倒出的長度；map(x,y) 
 /* ===== 音效：全部用程式合成；背景音樂：Pixabay〈Enchanted Garden〉Vadim_Makes_Sound（Pixabay Content License）=====
    第一次點畫面後才會出聲；右上角可關，會記住。 */
 var Snd=(function(){
- var C=null,out=null,wet=null,nb=null,on=true,unlocked=false,last={},loop=null,tried=0,mus=null,mg=null,buf=null,want=false,loading=false,VOL=.26,vol=VOL;
+ var C=null,out=null,wet=null,nb=null,on=true,unlocked=false,last={},loop=null,tried=0,mus=null,mg=null,buf=null,want=false,loading=false,VOL=.4,vol=VOL;
  try{on=localStorage.getItem('cc_bless_snd')!=='0'}catch(e){}
  var SC=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5,1567.98]; /* 五聲音階 */
  function graph(c){
