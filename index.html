@@ -507,15 +507,21 @@ html{scrollbar-gutter:stable}
       <a class="fi" href="gift/2026-mid-autumn/"><div class="ph"><img src="img/opt/ma-dm-poster.webp" width="480" height="674" decoding="async" alt="2026 金獎中秋禮盒 藏月・留星" loading="lazy"></div><div><span class="hn-tag g">No.01 · 已完售・典藏</span><h3>2026 金獎中秋禮盒｜藏月・留星</h3><p>以三支 IIAC 金獎咖啡為主角的第一檔節慶特展。</p></div></a>
     </div>
     <style>
-    .ccbl-h{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--ink);text-decoration:none;color:inherit}
-    .ccbl-h img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 70%}
-    .ccbl-h b{display:block;font-size:20px;font-weight:800;line-height:1.5;margin-bottom:4px}
-    .ccbl-h i{font-style:normal;font-size:17px;color:var(--ink-60);line-height:1.8}
-    .ccbl-h u{text-decoration:none;font-weight:700;white-space:nowrap}
-    @media(hover:hover){.ccbl-h:hover u{text-decoration:underline;text-underline-offset:5px}}
-    @media(max-width:900px){.ccbl-h{grid-template-columns:1fr;gap:16px}}
+    .ccbl-h{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:64px;align-items:center;margin-top:64px;padding-top:40px;border-top:1px solid var(--ink);text-decoration:none;color:inherit}
+    .ccbl-pic{position:relative;display:block;overflow:hidden;aspect-ratio:676/613;background:#c4a4a1}
+    .ccbl-pic img{position:absolute;left:0;top:-75.37%;width:177.5%;max-width:none;height:auto;transition:transform .8s ease;transform-origin:22% 78%}
+    .ccbl-h .t{display:block;min-width:0}
+    .ccbl-h b{display:block;font-size:32px;font-weight:800;line-height:1.4;letter-spacing:.02em}
+    .ccbl-h i{display:block;font-style:normal;font-size:18px;color:var(--ink-60);line-height:1.8;margin:12px 0 28px}
+    .ccbl-h .go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;letter-spacing:.06em;transition:background .2s}
+    .ccbl-h:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+    @media(hover:hover){.ccbl-h:hover .go{background:var(--ink-80)}.ccbl-h:hover .ccbl-pic img{transform:scale(1.03)}}
+    @media(max-width:900px){.ccbl-h{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;margin-top:48px;padding-top:32px}}
+    @media(max-width:640px){.ccbl-h{grid-template-columns:1fr;gap:24px}.ccbl-h b{font-size:28px}.ccbl-h i{margin:8px 0 22px}.ccbl-h .go{display:flex;width:100%;box-sizing:border-box}}
+    .ccbl-h br.m{display:none}@media(max-width:480px){.ccbl-h br.m{display:inline}}
+    @media(prefers-reduced-motion:reduce){.ccbl-pic img{transition:none}}
     </style>
-    <a class="ccbl-h fi" href="gift/lunar-new-year/blessing/"><img src="gift/lunar-new-year/blessing/img/hero.webp" width="1200" height="1102" loading="lazy" decoding="async" alt="芙蕾雅捧著豐饒之角、尼修斯抱著金色酒甕斟酒，夜空綻放煙火"><span><b>今年，想敬誰一杯？</b><i>叫醒芙蕾雅與尼修斯，抽一句新年祝福，做成卡片送出去。</i></span><u>玩一下 →</u></a>
+    <a class="ccbl-h fi" href="gift/lunar-new-year/blessing/"><span class="ccbl-pic"><img src="gift/lunar-new-year/blessing/img/hero.webp" width="1200" height="1102" loading="lazy" decoding="async" alt="尼修斯抱著金色酒甕，把酒斟進白色杯子"></span><span class="t"><b>今年，想敬誰一杯？</b><i>抽一句新年祝福，<br class="m">做成卡片送給想念的人。</i><span class="go">玩一下，送出祝福</span></span></a>
     <p class="fi" style="margin-top:22px;font-size:13px;color:var(--ink-60)">春節企業送禮 20 盒起享企業價，50 盒起賀卡可印企業 LOGO——<a href="gift/lunar-new-year/corporate/" style="color:var(--ink);font-weight:700">企業春節送禮方案 →</a></p>
   </div>
 </section>
