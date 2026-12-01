@@ -391,7 +391,7 @@ var ready=null; /* 進送出頁就先做好圖，點按鈕時才不會失去使�
 function link(src){return SITE+'s/'+(st.b+1)+'/?utm_source='+src+'&utm_medium=share&utm_campaign=lny2027_blessing'}
 function note(t){var m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){m.hidden=true},2600)}
 function hold2save(b){var d=$('#dlg'),r=new FileReader();r.onload=function(){$('img',d).src=r.result;if(d.showModal)d.showModal();else d.setAttribute('open','')};r.readAsDataURL(b)}
-function toSend(){ready=null;blob().then(function(b){ready=b}).catch(function(){ready=null});paintNext();show('send')}
+function toSend(){ev('blessing_card',{recipient:st.who,interaction_type:st.mode,blessing_id:st.b+1});ready=null;blob().then(function(b){ready=b}).catch(function(){ready=null});paintNext();show('send')}
 function today(){return new Date(Date.now()+288e5).toISOString().slice(0,10)}
 function paintNext(){
  var d=today(),s=$('#send'),over=SOLD_OUT||d>'2027-01-25',n;
@@ -424,11 +424,11 @@ $('#share').onclick=function(){
  if(!ready){note('卡片製作中，請稍等一下');return}
  var f;try{f=new File([ready],'cicacafe-2027-blessing.png',{type:'image/png'})}catch(e){}
  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
-  navigator.share({files:[f],text:'敬你一杯：'+LINES[st.b]+'\n回敬一杯：'+link('share')}).then(function(){ev('blessing_share',{method:'share_sheet',recipient:st.who,blessing_id:st.b+1})}).catch(function(e){if(e&&e.name!=='AbortError')hold2save(ready)});
- }else{ev('blessing_share',{method:'long_press',recipient:st.who,blessing_id:st.b+1});hold2save(ready)}
+  navigator.share({files:[f],text:'敬你一杯：'+LINES[st.b]+'\n回敬一杯：'+link('share')}).then(function(){ev('blessing_share',{share_method:'share_sheet',recipient:st.who,blessing_id:st.b+1})}).catch(function(e){if(e&&e.name!=='AbortError')hold2save(ready)});
+ }else{ev('blessing_share',{share_method:'long_press',recipient:st.who,blessing_id:st.b+1});hold2save(ready)}
 };
-$('#line').onclick=function(){ev('blessing_share',{method:'line_link',recipient:st.who,blessing_id:st.b+1});location.href='https://line.me/R/share?text='+encodeURIComponent('敬你一杯：'+LINES[st.b]+'\n'+link('line'))};
-$('#save').onclick=function(){if(!ready){note('卡片製作中，請稍等一下');return}ev('blessing_share',{method:'save_image',recipient:st.who,blessing_id:st.b+1});
+$('#line').onclick=function(){ev('blessing_share',{share_method:'line_link',recipient:st.who,blessing_id:st.b+1});location.href='https://line.me/R/share?text='+encodeURIComponent('敬你一杯：'+LINES[st.b]+'\n'+link('line'))};
+$('#save').onclick=function(){if(!ready){note('卡片製作中，請稍等一下');return}ev('blessing_share',{share_method:'save_image',recipient:st.who,blessing_id:st.b+1});
  if(inApp){hold2save(ready);return}var u=URL.createObjectURL(ready),a=document.createElement('a');a.href=u;a.download='cicacafe-2027-blessing.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4e3);note('已存成圖片')};
 $('#dlgX').onclick=function(){var d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
 $('#cta').addEventListener('click',function(){ev('cta_click',{cta_type:this.dataset.t,cta_position:'blessing_send',cta_text:this.textContent})});
