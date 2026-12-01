@@ -36,7 +36,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-call
 :focus-visible{outline:3px solid #7c4a4f;outline-offset:2px}
 #app{width:100%;max-width:480px;min-height:var(--h);position:relative;overflow:hidden;background:#fff}
 .scr{min-height:var(--h);display:flex;flex-direction:column;position:relative}
-.scr:focus{outline:0}
+.scr:focus,#q:focus,#rq:focus{outline:0}
 .pad{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 16px;border:0;background:#000;color:#fff;font-size:18px;font-weight:700;text-decoration:none}
 .btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:6px 10px;border:1px solid #000;background:transparent;font-size:16px;font-weight:500;color:#000;text-decoration:none}
@@ -514,7 +514,7 @@ function stageFor(id){
   else{var a=q.getBoundingClientRect().bottom-ra.top,b=w.getBoundingClientRect().top-ra.top;S.top=a;place({x:W*.015,y:a+4,w:W*.97,h:Math.max(120,Math.min(b-a-14,W*.97*1030/1360+ (b-a-W*.74)*.45))})}}
 }
 function flash(){if(calm)return;var f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
-function sleepNow(){S.night=true;S.nv=1;S.wine=0;S.lum=.5;$('#stage').className='night';$('#home').classList.add('asleep');$('#wake').hidden=false;stageFor('home');clearTimeout(wait);wait=setTimeout(function(){if(cur==='home'&&!awake)wake()},9000)}
+function sleepNow(){S.night=true;S.nv=1;S.wine=0;S.wineT=0;S.lum=.5;$('#stage').className='night';$('#home').classList.add('asleep');$('#wake').hidden=false;stageFor('home');clearTimeout(wait);wait=setTimeout(function(){if(cur==='home'&&!awake)wake()},9000)}
 /* 叫醒：一顆煙火升空 → 炸開 → 天亮 → 號角倒出來、酒流起來 → 才出現選項 */
 function wake(){
  if(awake)return;awake=true;clearTimeout(wait);buzz(15);var b=$('#wake');b.classList.add('bye');
