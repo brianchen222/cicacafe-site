@@ -186,17 +186,17 @@ if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load
   <div class="acts"><div class="dots"><span></span><b style="font-weight:500"></b></div><button class="btn" data-go="names">寫上名字</button><button class="btn2" id="again"></button></div></div>
 </section>
 
-<section class="scr" id="names" tabindex="-1" hidden>
+<section class="scr" id="names" tabindex="-1" data-clarity-mask="True" hidden>
  <button class="back" data-go="reveal" aria-label="回上一步"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
  <div class="bar"><h2>寫上名字</h2></div>
  <div class="cardwrap"><canvas class="card" id="cardA" role="img" aria-label="祝福卡預覽"></canvas></div>
- <form class="pad" id="form" autocomplete="off" style="flex:1;display:flex;flex-direction:column">
-  <div class="form"><label>給誰<input id="to" maxlength="10" placeholder="陳經理"></label><label>你的名字<input id="from" maxlength="10" placeholder="小安"></label><label class="full" id="coBox">公司名稱（可不填）<input id="co" maxlength="14" placeholder="你的公司"></label></div>
-  <div class="foot"><button class="btn" type="submit">完成卡片</button></div>
- </form>
+ <div class="pad" id="form" style="flex:1;display:flex;flex-direction:column">
+  <div class="form"><label>給誰<input id="to" type="text" autocomplete="off" data-clarity-mask="True" maxlength="10" placeholder="陳經理"></label><label>你的名字<input id="from" type="text" autocomplete="off" data-clarity-mask="True" maxlength="10" placeholder="小安"></label><label class="full" id="coBox">公司名稱（可不填）<input id="co" type="text" autocomplete="off" data-clarity-mask="True" maxlength="14" placeholder="你的公司"></label></div>
+  <div class="foot"><button class="btn" id="done" type="button">完成卡片</button></div>
+ </div>
 </section>
 
-<section class="scr" id="send" tabindex="-1" hidden>
+<section class="scr" id="send" tabindex="-1" data-clarity-mask="True" hidden>
  <button class="back" data-go="names" aria-label="回上一步"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
  <div class="sendbox pad"><div class="cardwrap"><canvas class="card" id="cardB" role="img" aria-label="完成的祝福卡"></canvas></div>
   <button class="btn" id="share">送出這張卡片</button>
@@ -211,7 +211,7 @@ if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load
   <div class="acts"><button class="btn" id="reply">我也回敬一杯</button><a class="btn2" style="border:0;text-decoration:underline;text-underline-offset:3px;font-size:15px" id="see" href="/gift/lunar-new-year/">看看這句祝福的禮盒</a></div></div>
 </section>
 </main>
-<dialog id="dlg"><p>長按圖片，就能儲存或傳送</p><img alt="你的祝福卡"><button class="btn2" id="dlgX">關閉</button></dialog>
+<dialog id="dlg" data-clarity-mask="True"><p>長按圖片，就能儲存或傳送</p><img alt="你的祝福卡"><button class="btn2" id="dlgX">關閉</button></dialog>
 <div id="msg" role="status" hidden></div>
 <script>
 (function(){
@@ -403,7 +403,7 @@ function paintNext(){
 
 /* ---------- 綁定 ---------- */
 $$('[data-who]').forEach(function(b){b.onclick=function(){st.who=b.dataset.who;$('#to').value=st.who==='self'?'自己':'';$('#co').value='';begin()}});
-$$('[data-go]').forEach(function(b){b.onclick=function(){var t=b.dataset.go;if(t==='names'){$('#coBox').hidden=st.who!=='client';drawCard([$('#cardA')]).catch(function(){})}show(t)}});
+$$('[data-go]').forEach(function(b){b.onclick=function(){var t=b.dataset.go;if(t==='names'){try{window.clarity&&window.clarity('stop')}catch(e){} /* 寫名字前停止熱圖錄製 */$('#coBox').hidden=st.who!=='client';drawCard([$('#cardA')]).catch(function(){})}show(t)}});
 $('#again').onclick=begin;$('#skip').onclick=function(){finish(true)};
 var hb=$('#hold');hb.addEventListener('pointerdown',holdOn);['pointerup','pointercancel','lostpointercapture'].forEach(function(n){hb.addEventListener(n,holdOff)});hb.addEventListener('contextmenu',function(e){e.preventDefault()});
 hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();holdOn()}});hb.addEventListener('keyup',holdOff);hb.addEventListener('blur',holdOff);
@@ -418,7 +418,8 @@ tp.addEventListener('pointermove',function(e){if(g.drag)setTear(g.s0+(e.clientX-
 ['pointerup','pointercancel'].forEach(function(n){tp.addEventListener(n,function(){g.drag=false})});
 tp.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();setTear(g.tear+26)}});
 ['#to','#from','#co'].forEach(function(s){$(s).addEventListener('input',function(){drawCard([$('#cardA')]).catch(function(){})})});
-$('#form').addEventListener('submit',function(e){e.preventDefault();if(document.activeElement)document.activeElement.blur();toSend()});
+function done(){if(document.activeElement)document.activeElement.blur();toSend()}
+$('#done').onclick=done;['#to','#from','#co'].forEach(function(s){$(s).addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();done()}})});
 $('#share').onclick=function(){
  if(!ready){note('卡片製作中，請稍等一下');return}
  var f;try{f=new File([ready],'cicacafe-2027-blessing.png',{type:'image/png'})}catch(e){}
