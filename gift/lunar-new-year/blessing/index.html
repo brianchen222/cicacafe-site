@@ -34,7 +34,6 @@ h1,h2,p{margin:0}
 button,input{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 :focus-visible{outline:3px solid #7c4a4f;outline-offset:2px}
-.art{display:none}
 #app{width:100%;max-width:480px;min-height:var(--h);position:relative;overflow:hidden;background:#fff}
 .scr{min-height:var(--h);display:flex;flex-direction:column;position:relative}
 .scr:focus{outline:0}
@@ -115,6 +114,7 @@ h1{font-size:clamp(28px,8.2vw,34px);line-height:1.25;font-weight:700;letter-spac
 /* send */
 #send{background:var(--mist)}
 .sendbox{padding-top:22px;padding-bottom:20px;display:flex;flex-direction:column;gap:12px}
+.sact{display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two .btn2{background:#fff;font-size:15px}
 .next{margin-top:auto;background:#fff;padding-top:18px;padding-bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
@@ -125,19 +125,52 @@ h1{font-size:clamp(28px,8.2vw,34px);line-height:1.25;font-weight:700;letter-spac
 .next .btn{min-height:50px;background:var(--rgbtn);color:#000;font-size:16px}
 dialog{border:0;padding:20px;max-width:min(400px,92vw);width:100%;background:#fff;color:#000}
 dialog::backdrop{background:rgba(0,0,0,.72)}
-dialog img{width:100%;height:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+dialog img{width:100%;height:auto;max-height:66vh;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 dialog p{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px;text-align:center}
 dialog .btn2{margin-top:12px}
 #msg{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:#000;color:#fff;font-size:14px;padding:12px 18px;max-width:88vw;text-align:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-height:700px){.kv{height:40vh}.rb{padding-top:18px}.card{width:224px;height:280px}.who button{min-height:60px}.hbody{gap:16px;padding-top:18px}}
-@media(min-width:900px){
- body{justify-content:stretch}
- .art{display:block;flex:1;min-width:0;height:100vh;position:sticky;top:0;background:#c5a7a5 url(./img/hero.webp) 62% 50%/cover}
- #app{flex:none;width:480px}
- #home .hero{display:none}
- #home .hbody{justify-content:center;flex:1}
- #home .fine{margin-top:0}
+@media(min-width:900px) and (min-height:540px){
+ #app{max-width:none}
+ .back{left:28px;top:24px}
+ .pad{padding-left:clamp(40px,5vw,96px);padding-right:clamp(40px,5vw,96px)}
+ h1{font-size:clamp(38px,3.6vw,56px)}
+ .lead{font-size:18px;margin-top:14px}
+ #home{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr}
+ #home .hero{grid-column:1;grid-row:1/3;width:100%;height:var(--h);max-height:none;aspect-ratio:auto;object-position:62% 60%}
+ #home .top{grid-column:2;grid-row:1;height:96px}
+ #home .top img{width:150px;height:31px}
+ #home .hbody{grid-column:2;grid-row:2;gap:34px;justify-content:center;padding:0 clamp(40px,5vw,96px) 90px}
+ .who{gap:16px;max-width:560px}
+ .who button{min-height:100px;padding:14px 22px;font-size:20px}
+ #home .fine{margin-top:0;font-size:14px}
+ #play{min-height:540px}
+ #say h2{font-size:clamp(30px,2.8vw,42px)}
+ #say p{font-size:17px;margin-top:12px}
+ #pad{inset:80px 0 84px}
+ .col,#names,#send{display:grid;grid-template-columns:1.15fr 1fr}
+ .kv{height:var(--h)}
+ .kv img{object-position:50% 40%}
+ .rb{justify-content:center;gap:18px;padding-top:40px;padding-bottom:40px}
+ .rb h2{font-size:clamp(34px,3.2vw,50px)}
+ .rb .from{font-size:18px}.rb .big{font-size:24px}
+ .acts{margin-top:34px;max-width:420px;gap:14px}
+ #names,#send{grid-template-rows:1fr auto auto 1fr}
+ #names .cardwrap,#send .cardwrap{grid-column:1;grid-row:1/5;align-items:center;justify-content:center;background:var(--mist);min-height:var(--h)}
+ .card{width:min(440px,36vw,calc((var(--h) - 120px)*.8));height:auto;aspect-ratio:4/5}
+ #names .bar{grid-column:2;grid-row:2;justify-content:flex-start;padding-left:clamp(40px,5vw,96px)}
+ #names .bar h2{font-size:32px}
+ #names #form{grid-column:2;grid-row:3;flex:none!important}
+ #names .form,#names .foot{max-width:460px}
+ #names .foot{margin-top:0;padding-top:28px}
+ #send{background:#fff}
+ #send .sendbox{display:contents}
+ #send .sact{grid-column:2;grid-row:2;align-self:end;padding:40px clamp(40px,5vw,96px) 34px}
+ #send .sact>*{max-width:460px}
+ #send .next{grid-column:2;grid-row:3;margin-top:0;padding-bottom:40px;gap:18px}
+ #send .next>*{max-width:460px}
+ #send .next>div{border-top:1px solid #ccc;padding-top:28px}
 }
 @media(prefers-reduced-motion:reduce){.pop{animation:none}#peek,#tear.torn #flap{transition:none}}
 </style>
@@ -150,7 +183,6 @@ window.dataLayer=window.dataLayer||[];(function(){var K={};window.gtag=function(
 if(!/(^|\.)cicacafe\.com\.tw$/.test(location.hostname))return;
 function go(){(function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-58HC86J3')}
 if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0)})})();</script>
-<aside class="art" aria-hidden="true"></aside>
 <main id="app">
 
 <section class="scr" id="home" tabindex="-1" hidden>
@@ -199,9 +231,9 @@ if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load
 <section class="scr" id="send" tabindex="-1" data-clarity-mask="True" hidden>
  <button class="back" data-go="names" aria-label="回上一步"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
  <div class="sendbox pad"><div class="cardwrap"><canvas class="card" id="cardB" role="img" aria-label="完成的祝福卡"></canvas></div>
-  <button class="btn" id="share">送出這張卡片</button>
+  <div class="sact"><button class="btn" id="share">送出這張卡片</button>
   <div class="two"><button class="btn2" id="line">用 LINE 傳連結</button><button class="btn2" id="save">存成圖片</button></div>
-  <div style="text-align:center"><button class="txt" data-go="home">敬下一個人</button></div></div>
+  <div style="text-align:center"><button class="txt" data-go="home">敬下一個人</button></div></div></div>
  <div class="next pad"><div><img src="./img/box.webp" alt="打開的豐饒慶賀禮盒" width="480" height="390"><div style="min-width:0"><h2 class="pre"></h2><p></p></div></div><a class="btn" id="cta"></a></div>
 </section>
 
@@ -222,6 +254,7 @@ var WHO={client:'客戶、同事',family:'長輩、家人',friend:'朋友',self:
 var SOLD_OUT=false; /* 禮盒售完時改成 true，按鈕會自動換掉 */
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var desk=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 var inApp=/Line\/|FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
 function god(b){return b<4?'frejya':'nysus'}
 function br(t){return t.replace(/，/g,'，\n')}
@@ -273,19 +306,29 @@ function paintReveal(){
 }
 
 /* ---------- 畫布 ---------- */
-var cv=$('#cv'),cx=cv.getContext('2d'),W=390,H=844,K=1,heroH=358,heroX=0,heroW=390;
+var cv=$('#cv'),cx=cv.getContext('2d'),W=390,H=844,K=1,heroH=358,heroX=0,heroY=0,heroW=390,wide=false,colX=0,colW=390;
 var raf=0,t0=0,tl=0,g={},wait=0;
 function fit(c,ctx,w,h){var d=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
 function layout(){
- var p=$('#play');W=p.clientWidth;H=p.clientHeight;K=Math.min(1.15,W/390);fit(cv,cx,W,H);
- heroH=Math.min(W*799/870,H*.43);heroW=heroH*870/799;heroX=(W-heroW)/2;
- var hp=$('#heroP');hp.style.width=heroW+'px';hp.style.height=heroH+'px';hp.style.left=heroX+'px';
- var side=heroW<W-2?',linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)':'';
- var mk='linear-gradient(#000 84%,transparent)'+side;hp.style.webkitMaskImage=mk;hp.style.maskImage=mk;
- if(side){hp.style.webkitMaskComposite='source-in';hp.style.maskComposite='intersect'}else{hp.style.webkitMaskComposite='';hp.style.maskComposite=''}
- var m=st.mode,say=$('#say');
- say.style.top=(m==='hold'?heroH+26:m==='catch'?heroH+16:70)+'px';say.style.right=m==='hold'?'auto':'24px';say.style.width=m==='hold'?Math.round(W*.46)+'px':'auto';
- if(m==='tear'){var av=H-190-90,sc=Math.min(1.1,av/400,W/340);var t=$('#tear');t.style.transform='scale('+sc+')';t.style.top=(H-100-390)+'px';g.sc=sc}
+ var p=$('#play'),m=st.mode,say=$('#say'),hb=$('#holdBox'),sk=$('#skipBox'),t=$('#tear');
+ W=p.clientWidth;H=p.clientHeight;K=Math.min(1.15,W/390);fit(cv,cx,W,H);
+ wide=window.matchMedia('(min-width:900px) and (min-height:540px)').matches;
+ if(wide){heroW=Math.min(W*.6,H*.96*870/799);heroH=heroW*799/870;heroX=0;heroY=H-heroH;colX=Math.max(heroW+W*.02,W*.56);colW=W-colX}
+ else{heroH=Math.min(W*799/870,H*.43);heroW=heroH*870/799;heroX=(W-heroW)/2;heroY=0;colX=0;colW=W}
+ var hp=$('#heroP');hp.style.width=heroW+'px';hp.style.height=heroH+'px';hp.style.left=heroX+'px';hp.style.top=heroY+'px';
+ var mk=wide?'linear-gradient(transparent,#000 22%),linear-gradient(90deg,#000 80%,transparent)':'linear-gradient(#000 84%,transparent)'+(heroW<W-2?',linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)':'');
+ var two=mk.split('linear').length>2;
+ hp.style.webkitMaskImage=mk;hp.style.maskImage=mk;hp.style.webkitMaskComposite=two?'source-in':'';hp.style.maskComposite=two?'intersect':'';
+ if(wide){
+  say.style.left=(m==='hold'||m==='catch'?colX+colW*.1:Math.max(60,W*.07))+'px';say.style.right='auto';say.style.width=(m==='hold'||m==='catch'?colW*.84:m==='tear'?W*.34:W*.6)+'px';
+  say.style.top=(m==='hold'||m==='catch'?H*.07:m==='tear'?H*.4:96)+'px';
+  hb.style.left=colX+'px';hb.style.bottom=Math.max(86,H*.11)+'px';sk.style.left=(m==='hold'||m==='catch'?colX:m==='tear'?W*.44:0)+'px';sk.style.right=m==='tear'?W*.08+'px':'0px';
+  g.sc=Math.min(1.3,(H-230)/400);t.style.left='68%';t.style.top=(H/2-390+195*g.sc+10)+'px';t.style.transform='scale('+g.sc+')';
+ }else{
+  say.style.left='24px';say.style.top=(m==='hold'?heroH+26:m==='catch'?heroH+16:70)+'px';say.style.right=m==='hold'?'auto':'24px';say.style.width=m==='hold'?Math.round(W*.46)+'px':'auto';
+  hb.style.left='';hb.style.bottom='';sk.style.left='';sk.style.right='';
+  g.sc=Math.min(1.1,(H-280)/400,W/340);t.style.left='';t.style.transform='scale('+g.sc+')';t.style.top=(H-490)+'px';
+ }
 }
 function bean(x,y,r,s,c){cx.save();cx.translate(x,y);cx.rotate(r);cx.scale(s,s);cx.fillStyle=c;cx.beginPath();cx.ellipse(0,0,10,13,0,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(2,-11);cx.bezierCurveTo(-5,-4,5,4,-2,11);cx.stroke();cx.restore()}
 function orange(x,y,r){cx.save();cx.translate(x,y);cx.rotate(r);cx.fillStyle='#F6B93B';cx.beginPath();cx.arc(0,0,15,0,7);cx.fill();cx.fillStyle='#FFE9B0';cx.beginPath();cx.arc(0,0,11,0,7);cx.fill();cx.strokeStyle='#F6B93B';cx.lineWidth=2;for(var i=0;i<3;i++){cx.beginPath();cx.moveTo(-11,0);cx.lineTo(11,0);cx.stroke();cx.rotate(Math.PI/3)}cx.restore()}
@@ -297,7 +340,7 @@ function cup(x,y,s,f,fill){ /* x=杯身中心, y=杯口 */
  if(f>0){cx.beginPath();cx.moveTo(16,12);cx.lineTo(120,12);cx.lineTo(104,108);cx.lineTo(32,108);cx.closePath();cx.clip();cx.fillStyle='#231815';cx.fillRect(0,108-96*f,140,120)}
  cx.restore()}
 var PAL=[['#ffffff','#F4C9BE'],['#F6C667','#ffffff'],['#EA609E','#FFD3E4'],['#2BB9CB','#ffffff'],['#E59A86','#F6C667'],['#B9A7F0','#ffffff']];
-function mkFire(x,y){var i=Math.floor(Math.random()*PAL.length);return{x:x,y:y,p:PAL[i],n:[12,16,20][Math.floor(Math.random()*3)],R:65+Math.random()*40,ry:.14+Math.random()*.1,t:performance.now()}}
+function mkFire(x,y){var i=Math.floor(Math.random()*PAL.length);return{x:x,y:y,p:PAL[i],n:[12,16,20][Math.floor(Math.random()*3)],R:(65+Math.random()*40)*(wide?1.45:1),ry:.14+Math.random()*.1,t:performance.now()}}
 function drawFire(c,f,now,delay,fade){
  var a=(now-f.t-delay)/900;if(a<=0)return;var e=1-Math.pow(1-Math.min(1,a),3),al=fade?Math.max(0,1-Math.max(0,a-1)/.8):1;if(al<=0)return;
  c.save();c.globalAlpha=al;c.translate(f.x,f.y);c.scale(e,e);
@@ -319,9 +362,9 @@ function startPlay(){
  $('#pad').style.cursor=m==='catch'?'ew-resize':'pointer';
  if(m==='hold'){$('#hold span').textContent='按住';$('#hold').style.setProperty('--p','0deg');say(st.who==='self'?'斟一杯\n給自己':'斟一杯給\n'+w,'按住下面的按鈕，讓豐饒之角倒出來')}
  if(m==='fire')say('為'+w+'\n點亮新年的夜空','點天空任何地方，還有 5 顆煙火');
- if(m==='tear'){$('#peek img').src=ROOT+'img/'+god(st.b)+'.webp';$('#tear').classList.remove('torn');say('撕開一包，\n送給'+w,'按住箭頭，往右滑');paintTear()}
+ if(m==='tear'){$('#peek img').src=ROOT+'img/'+god(st.b)+'.webp';$('#tear').classList.remove('torn');say('撕開一包，\n送給'+w,desk?'按住箭頭，往右拉':'按住箭頭，往右滑');paintTear()}
  if(m==='catch')say('替'+w+'\n接住好運','左右移動杯子，接住 6 個');
- layout();g.cup=g.tx=W/2;tl=performance.now();raf=requestAnimationFrame(loop);
+ layout();g.cup=g.tx=wide?colX+colW/2:W/2;tl=performance.now();raf=requestAnimationFrame(loop);
 }
 function stopPlay(){cancelAnimationFrame(raf);raf=0;clearTimeout(wait);wait=0;g.on=false}
 function end(ms){if(g.done)return;g.done=true;wait=setTimeout(function(){finish(false)},ms)}
@@ -330,37 +373,37 @@ function loop(now){
  if(st.mode==='hold')stepHold(now,dt);else if(st.mode==='fire')stepFire(now);else if(st.mode==='catch')stepCatch(now,dt);
  if(raf)raf=requestAnimationFrame(loop);
 }
-function horn(){return{x:heroX+heroW*.945,y:heroH*.26}}
+function horn(){return{x:heroX+heroW*.945,y:heroY+heroH*.26}}
 function stepHold(now,dt){
- var ct=Math.max(heroH+24,H-348),s=.95*Math.min(1,H/760),cxm=W*.7,h=horn();
+ var h=horn(),ct,s,cxm;if(wide){s=Math.min(1.7,H/520);ct=H*.4;cxm=colX+colW*.5-10}else{ct=Math.max(heroH+24,H-348);s=.95*Math.min(1,H/760);cxm=W*.7}
  if(g.on&&!g.done){g.f=Math.min(1,g.f+dt/1.9);if(now>g.next&&!calm){g.next=now+70;g.parts.push({x:h.x+Math.random()*14-7,y:h.y,t:0,d:.75+Math.random()*.15,tx:cxm+Math.random()*50-25,r:Math.random()*6,c:Math.random()<.35?'#B5655B':'#231815'})}
   if(g.f>=1){g.on=false;say('滿了','');end(450)}}
  cup(cxm,ct,s,g.f);
- g.parts=g.parts.filter(function(p){p.t+=dt/p.d;if(p.t>=1)return false;var e=p.t*p.t;bean(p.x+(p.tx-p.x)*p.t,p.y+(ct+6-p.y)*e-Math.sin(p.t*Math.PI)*14,p.r+p.t*5,.62,p.c);return true});
+ g.parts=g.parts.filter(function(p){p.t+=dt/p.d;if(p.t>=1)return false;var e=p.t*p.t;bean(p.x+(p.tx-p.x)*p.t,p.y+(ct+6-p.y)*e-Math.sin(p.t*Math.PI)*14,p.r+p.t*5,wide?1:.62,p.c);return true});
  $('#hold').style.setProperty('--p',(g.f*360)+'deg');
 }
 function holdOn(e){if(st.mode!=='hold'||g.done)return;if(e&&e.preventDefault)e.preventDefault();try{e.target.setPointerCapture(e.pointerId)}catch(x){}g.on=true;$('#hold span').textContent='斟滿它';say($('#say h2').textContent,'好運正在倒進來')}
 function holdOff(){if(!g.on)return;g.on=false;if(!g.done){$('#hold span').textContent='按住';say($('#say h2').textContent,'再按住，把它斟滿')}}
 function stepFire(now){
- var by=H-196;
+ var by=H-(wide?210:196);
  g.fires.forEach(function(f){var a=(now-f.t)/320;if(a<1&&!calm){cx.strokeStyle='#F4D7CF';cx.lineWidth=2;cx.beginPath();cx.moveTo(W/2+(f.x-W/2)*Math.max(0,a-.35),by+(f.y-by)*Math.max(0,a-.35));cx.lineTo(W/2+(f.x-W/2)*a,by+(f.y-by)*a);cx.stroke()}drawFire(cx,f,calm?f.t+2e3:now,calm?0:300)});
  cup(W/2,by,.78,0);
 }
 function addFire(x,y){
  if(g.fires.length>=5||g.done)return;
- g.fires.push(mkFire(Math.min(W-50,Math.max(50,x)),Math.min(H-260,Math.max(250,y))));
+ g.fires.push(mkFire(Math.min(W-(wide?120:50),Math.max(wide?120:50,x)),Math.min(H-(wide?300:260),Math.max(wide?(x<W*.42?H*.42:150):250,y))));
  var n=5-g.fires.length;if(n)say($('#say h2').textContent,'點天空任何地方，還有 '+n+' 顆煙火');else{say('新年，亮了','');end(1800)}
 }
 function stepCatch(now,dt){
- var cy=H-190,s=.78,h=horn();g.cup+=(g.tx-g.cup)*Math.min(1,dt*18);
- if(g.started&&!g.done&&now>g.next){g.next=now+620;var T=1.5,vy=-H*.16,tx=55+Math.random()*(W-120);g.parts.push({x:h.x-14,y:h.y,vx:(tx-h.x)/T,vy:vy,g:2*(cy+14-h.y-vy*T)/(T*T),r:Math.random()*6,k:Math.floor(Math.random()*3)})}
+ var cy=H-(wide?210:190),s=wide?1.05:.78,h=horn();g.cup+=(g.tx-g.cup)*Math.min(1,dt*18);
+ if(g.started&&!g.done&&now>g.next){g.next=now+620;var T=1.5,vy=-H*.16,tx=wide?W*.5+Math.random()*(W*.42):55+Math.random()*(W-120);g.parts.push({x:h.x-14,y:h.y,vx:(tx-h.x)/T,vy:vy,g:2*(cy+14-h.y-vy*T)/(T*T),r:Math.random()*6,k:Math.floor(Math.random()*3)})}
  g.parts=g.parts.filter(function(p){var y0=p.y;p.x+=p.vx*dt;p.vy+=p.g*dt;p.y+=p.vy*dt;p.r+=dt*3;
-  if(y0<cy+10&&p.y>=cy+10&&Math.abs(p.x-g.cup)<62){g.got=Math.min(6,g.got+1);
+  if(y0<cy+10&&p.y>=cy+10&&Math.abs(p.x-g.cup)<(wide?110:62)){g.got=Math.min(6,g.got+1);
    if(g.got>=6){say('好運，滿了','');end(700)}else say($('#say h2').textContent,'接到 '+g.got+'，還差 '+(6-g.got));return false}
-  if(p.y>H+30)return false;(p.k===0?function(){bean(p.x,p.y,p.r,1,'#231815')}:p.k===1?function(){orange(p.x,p.y,p.r)}:function(){peach(p.x,p.y,p.r)})();return true});
+  if(p.y>H+30)return false;(p.k===0?function(){bean(p.x,p.y,p.r,wide?1.3:1,'#231815')}:p.k===1?function(){orange(p.x,p.y,p.r)}:function(){peach(p.x,p.y,p.r)})();return true});
  cup(g.cup,cy,s,g.got/6);
 }
-function moveCup(x){if(st.mode!=='catch'||g.done)return;g.started=true;g.tx=Math.min(W-62,Math.max(55,x))}
+function moveCup(x){if(st.mode!=='catch'||g.done)return;g.started=true;g.tx=Math.min(W-(wide?100:62),Math.max(wide?W*.46:55,x))}
 function paintTear(){
  var t=g.tear;$('#flap').style.width=t+'px';$('#rest').style.width=(290-t)+'px';$('#knob').style.left=Math.min(262,Math.max(-14,t-28))+'px';
  $('#flap').style.transform='translateY(-'+Math.min(30,t/5)+'px) rotate('+Math.min(12,t/12)+'deg)';
@@ -390,7 +433,7 @@ function blob(){return drawCard([$('#cardA'),$('#cardB')]).then(function(){retur
 var ready=null; /* 進送出頁就先做好圖，點按鈕時才不會失去使用者手勢 */
 function link(src){return SITE+'s/'+(st.b+1)+'/?utm_source='+src+'&utm_medium=share&utm_campaign=lny2027_blessing'}
 function note(t){var m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){m.hidden=true},2600)}
-function hold2save(b){var d=$('#dlg'),r=new FileReader();r.onload=function(){$('img',d).src=r.result;if(d.showModal)d.showModal();else d.setAttribute('open','')};r.readAsDataURL(b)}
+function hold2save(b){var d=$('#dlg');$('p',d).textContent=desk?'在圖片上按右鍵，就能複製或儲存':'長按圖片，就能儲存或傳送';var r=new FileReader();r.onload=function(){$('img',d).src=r.result;if(d.showModal)d.showModal();else d.setAttribute('open','')};r.readAsDataURL(b)}
 function toSend(){ev('blessing_card',{recipient:st.who,interaction_type:st.mode,blessing_id:st.b+1});ready=null;blob().then(function(b){ready=b}).catch(function(){ready=null});paintNext();show('send')}
 function today(){return new Date(Date.now()+288e5).toISOString().slice(0,10)}
 function paintNext(){
@@ -411,7 +454,7 @@ window.addEventListener('blur',holdOff);document.addEventListener('visibilitycha
 var pad=$('#pad');function px(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 pad.addEventListener('pointerdown',function(e){var p=px(e);if(st.mode==='fire')addFire(p.x,p.y);else{try{pad.setPointerCapture(e.pointerId)}catch(x){}moveCup(p.x)}});
 pad.addEventListener('pointermove',function(e){if(st.mode==='catch')moveCup(px(e).x)});
-pad.addEventListener('keydown',function(e){if(st.mode==='fire'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)addFire(60+Math.random()*(W-120),260+Math.random()*(H-540))}else if(st.mode==='catch'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveCup(g.tx+(e.key==='ArrowLeft'?-34:34))}});
+pad.addEventListener('keydown',function(e){if(st.mode==='fire'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)addFire(60+Math.random()*(W-120),260+Math.random()*(H-540))}else if(st.mode==='catch'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();moveCup(g.tx+(e.key==='ArrowLeft'?-1:1)*(wide?80:34))}});
 var tp=$('#tearPad');
 tp.addEventListener('pointerdown',function(e){if(g.done)return;g.drag=true;g.sx=e.clientX;g.s0=g.tear;try{tp.setPointerCapture(e.pointerId)}catch(x){}});
 tp.addEventListener('pointermove',function(e){if(g.drag)setTear(g.s0+(e.clientX-g.sx)/(g.sc||1))});
@@ -422,12 +465,18 @@ function done(){if(document.activeElement)document.activeElement.blur();toSend()
 $('#done').onclick=done;['#to','#from','#co'].forEach(function(s){$(s).addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();done()}})});
 $('#share').onclick=function(){
  if(!ready){note('卡片製作中，請稍等一下');return}
+ if(desk){copyCard();return}
  var f;try{f=new File([ready],'cicacafe-2027-blessing.png',{type:'image/png'})}catch(e){}
  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
   navigator.share({files:[f],text:'敬你一杯：'+LINES[st.b]+'\n回敬一杯：'+link('share')}).then(function(){ev('blessing_share',{share_method:'share_sheet',recipient:st.who,blessing_id:st.b+1})}).catch(function(e){if(e&&e.name!=='AbortError')hold2save(ready)});
  }else{ev('blessing_share',{share_method:'long_press',recipient:st.who,blessing_id:st.b+1});hold2save(ready)}
 };
-$('#line').onclick=function(){ev('blessing_share',{share_method:'line_link',recipient:st.who,blessing_id:st.b+1});location.href='https://line.me/R/share?text='+encodeURIComponent('敬你一杯：'+LINES[st.b]+'\n'+link('line'))};
+function copyCard(){
+ var b=ready;ev('blessing_share',{share_method:'copy_image',recipient:st.who,blessing_id:st.b+1});
+ try{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){note('卡片已複製，到 LINE 或信件貼上就能送出')}).catch(function(){hold2save(b)})}catch(e){hold2save(b)}
+}
+if(desk){$('#share').textContent='複製卡片，貼到 LINE';$('#line').textContent='用 LINE 分享連結'}
+$('#line').onclick=function(){ev('blessing_share',{share_method:'line_link',recipient:st.who,blessing_id:st.b+1});if(desk)window.open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(link('line')),'_blank','noopener');else location.href='https://line.me/R/share?text='+encodeURIComponent('敬你一杯：'+LINES[st.b]+'\n'+link('line'))};
 $('#save').onclick=function(){if(!ready){note('卡片製作中，請稍等一下');return}ev('blessing_share',{share_method:'save_image',recipient:st.who,blessing_id:st.b+1});
  if(inApp){hold2save(ready);return}var u=URL.createObjectURL(ready),a=document.createElement('a');a.href=u;a.download='cicacafe-2027-blessing.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4e3);note('已存成圖片')};
 $('#dlgX').onclick=function(){var d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
