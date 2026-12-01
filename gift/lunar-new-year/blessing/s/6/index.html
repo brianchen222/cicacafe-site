@@ -796,7 +796,9 @@ function drawCard(cs){
   })})}
 function blob(){return drawCard([$('#cardA'),$('#cardB')]).then(function(){return new Promise(function(ok,no){try{$('#cardB').toBlob(function(b){b?ok(b):no(new Error('blob'))},'image/png')}catch(e){no(e)}})})}
 var ready=null; /* 進送出頁就先做好圖，點按鈕時才不會失去使用者手勢 */
-function link(src){return SITE+'s/'+(st.b+1)+'/?utm_source='+src+'&utm_medium=share&utm_campaign=lny2027_blessing'}
+/* 業務來源：業務自己開（sales_open）→ 分享標 card；客戶從業務連結或卡片進來 → 分享標 reply。只記來源類型，不含個資 */
+var FROM='';try{var q_=new URLSearchParams(location.search),md=q_.get('utm_medium');if(md==='sales'||md==='sales_share')FROM=q_.get('utm_content')==='sales_open'?'card':'reply';else if(!md)FROM=sessionStorage.getItem('cc_bless_from')||'';if(FROM!=='card'&&FROM!=='reply')FROM='';sessionStorage.setItem('cc_bless_from',FROM)}catch(e){}
+function link(src){return SITE+'s/'+(st.b+1)+'/?utm_source='+src+'&utm_medium='+(FROM?'sales_share':'share')+'&utm_campaign=lny2027_blessing'+(FROM?'&utm_content='+FROM:'')}
 function note(t){var m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){m.hidden=true},2600)}
 function hold2save(b){var d=$('#dlg');$('p',d).textContent=desk?'在圖片上按右鍵，就能複製或儲存':'長按圖片，就能儲存或傳送';var r=new FileReader();r.onload=function(){$('img',d).src=r.result;if(d.showModal)d.showModal();else d.setAttribute('open','')};r.readAsDataURL(b)}
 function toSend(){Snd.play('card');ev('blessing_card',{recipient:st.who,interaction_type:st.mode,blessing_id:st.b+1});ready=null;blob().then(function(b){ready=b}).catch(function(){ready=null});paintNext();show('send')}
