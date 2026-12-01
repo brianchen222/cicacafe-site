@@ -163,6 +163,7 @@ h1{font-size:clamp(28px,8.2vw,34px);line-height:1.25;font-weight:700;letter-spac
 .sact{display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two .btn2{background:#fff;font-size:15px}
+.rb .two .btn2{background:transparent;font-size:16px}
 .next{margin-top:auto;background:#fff;padding-top:18px;padding-bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
 .next>div{display:flex;gap:16px;align-items:center}
 .next img{width:120px;height:97px;flex:none;object-fit:contain}
@@ -174,9 +175,19 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 dialog img{width:100%;height:auto;max-height:66vh;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 dialog p{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px;text-align:center}
 dialog .btn2{margin-top:12px}
+#pick h2{font-size:22px;line-height:1.4}
+#pick .ps{font-size:15px;font-weight:400;text-align:left;margin:4px 0 14px;line-height:1.6}
+.ways{display:flex;flex-direction:column;gap:10px}
+.ways button{display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:center;width:100%;min-height:68px;padding:10px 14px;border:1px solid #000;background:#fff;text-align:left}
+.ways svg{grid-row:1/3}
+.ways b{font-size:17px;line-height:1.3;align-self:end}
+.ways em{grid-column:2;font-style:normal;font-size:14px;line-height:1.4;color:#333;align-self:start}
+.ways i{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;color:#595959}
+.ways i.new{background:#000;color:#fff;padding:3px 8px;font-weight:700}
+@media(hover:hover){.ways button:hover{background:#f7f8f8}}
 #msg{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:#000;color:#fff;font-size:14px;padding:12px 18px;max-width:88vw;text-align:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-height:700px){.kv{height:40vh}.rb{padding-top:18px}.card{width:224px;height:280px}.who button{min-height:54px}.hbody{gap:12px;padding-top:2px}.wk b{top:78px}.wk em{bottom:24px}.wk s{width:64px;height:64px}.fine{font-size:12px}}
+@media(max-height:700px){.kv{height:40vh}.ways button{min-height:58px;padding:7px 12px}.rb{padding-top:18px}.card{width:224px;height:280px}.who button{min-height:54px}.hbody{gap:12px;padding-top:2px}.wk b{top:78px}.wk em{bottom:24px}.wk s{width:64px;height:64px}.fine{font-size:12px}}
 @media(min-width:900px) and (min-height:540px){
  #app{max-width:none}
  .back{left:28px;top:24px}
@@ -264,7 +275,7 @@ if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load
 <section class="scr col" id="reveal" tabindex="-1" hidden>
  <div class="kv"><img alt=""><canvas id="cvR" aria-hidden="true"></canvas></div>
  <div class="rb pad"><p class="from"></p><h2 class="pre"></h2>
-  <div class="acts"><div class="dots"><span></span><b style="font-weight:500"></b></div><button class="btn" data-go="names">寫上名字</button><button class="btn2" id="again"></button></div></div>
+  <div class="acts"><div class="dots"><span></span><b style="font-weight:500"></b></div><button class="btn" data-go="names">寫上名字</button><div class="two"><button class="btn2" id="again">換一句祝福</button><button class="btn2" id="other">換個方式敬</button></div></div></div>
 </section>
 
 <section class="scr" id="names" tabindex="-1" data-clarity-mask="True" hidden>
@@ -296,6 +307,7 @@ if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load
 <button id="snd" type="button" aria-label="關閉音效"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <div id="flash"></div>
 </main>
+<dialog id="pick" aria-labelledby="pickT"><h2 id="pickT">這次，想怎麼敬？</h2><p class="ps">換個方式，也會遇見另一句祝福。</p><div class="ways"></div><button class="btn2" id="pickX">先不換</button></dialog>
 <dialog id="dlg" data-clarity-mask="True"><p>長按圖片，就能儲存或傳送</p><img alt="你的祝福卡"><button class="btn2" id="dlgX">關閉</button></dialog>
 <div id="msg" role="status" hidden></div>
 <script>
@@ -522,9 +534,9 @@ function show(id){
  cur=id;$$('.scr').forEach(function(s){s.hidden=s.id!==id});
  stageFor(id);window.scrollTo(0,0);var e=$('#'+id);try{e.focus({preventScroll:true})}catch(x){}
 }
-function begin(){
+function begin(mode){
  if(!mem.bless.length)mem.bless=shuffle([0,1,2,3,4,5,6,7]);
- st.b=mem.bless.shift();st.mode=force||nextMode();mem.last=st.mode;keep();
+ st.b=mem.bless.shift();if(mode){st.mode=mode;if(!mem.seen.length&&!mem.bag.length)nextMode();mem.bag=mem.bag.filter(function(x){return x!==mode})}else st.mode=force||nextMode();mem.last=st.mode;keep();
  ev('blessing_start',{recipient:st.who,interaction_type:st.mode});
  show('play');startPlay();
 }
@@ -539,8 +551,8 @@ function paintReveal(){
  paintKV('#reveal',st.b);var s=$('#reveal'),n=mem.seen.length;
  $('.from',s).textContent=god(st.b)==='frejya'?'豐饒女神芙蕾雅敬你':'酒神尼修斯敬你';
  $('.dots span',s).innerHTML=[0,1,2,3].map(function(i){return '<i'+(i<n?' class="on"':'')+'></i>'}).join('');
- $('.dots b',s).textContent=n>=4?'四種祝福方式，都遇見了':'四種祝福方式，遇見 '+n+' 種';
- $('#again').textContent=n>=4?'再來一次':'再來一次，換個方式';
+ $('.dots b',s).textContent=n>=4?'四種敬法，你都遇見了':'四種敬法，還有 '+(4-n)+' 種沒遇見';
+ $('#again').textContent='換一句祝福';
  var k=s.firstElementChild;k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop');
 }
 
@@ -792,7 +804,17 @@ function paintNext(){
 /* ---------- 綁定 ---------- */
 $$('[data-who]').forEach(function(b){b.onclick=function(){st.who=b.dataset.who;$('#to').value=st.who==='self'?'自己':'';$('#co').value='';begin()}});
 $$('[data-go]').forEach(function(b){b.onclick=function(){var t=b.dataset.go;if(t==='names'){try{window.clarity&&window.clarity('stop')}catch(e){} /* 寫名字前停止熱圖錄製 */$('#coBox').hidden=st.who!=='client';drawCard([$('#cardA')]).catch(function(){})}show(t)}});
-$('#again').onclick=begin;$('#skip').onclick=function(){finish(true)};
+$('#again').onclick=function(){begin(st.mode)};
+var WAYS={hold:['斟一杯','慢慢斟滿，敬一份心意','<path d="M9 14h20l-3 18H12z"/><path d="M29 17c8-1 8 10-1 9"/><path d="M15 4c3 3-2 4 0 7M22 4c3 3-2 4 0 7"/>'],fire:['點煙火','點亮夜空，迎一個新年','<path d="M20 5v8M20 27v8M5 20h8M27 20h8M9.5 9.5l5.5 5.5M25 25l5.5 5.5M30.5 9.5L25 15M15 25l-5.5 5.5"/>'],tear:['撕濾掛','撕開一包，遇見驚喜','<path d="M9 15h22v20H9z"/><path d="M9 10l14-4 2 5"/><path d="M14 21h12M14 27h8"/>'],catch:['接好運','把好運，一個個接住','<path d="M8 20h24l-4 15H12z"/><circle cx="13" cy="10" r="3"/><circle cx="21" cy="5" r="2.5"/><circle cx="28" cy="12" r="3"/>']};
+function openPick(){
+ var d=$('#pick'),w=$('.ways',d);w.innerHTML=ALL.map(function(m){var x=WAYS[m],now=m===st.mode,seen=mem.seen.indexOf(m)>-1;return '<button type="button" data-m="'+m+'"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg><b>'+x[0]+'</b><em>'+x[1]+'</em>'+(now?'<i>剛玩過</i>':seen?'':'<i class="new">還沒遇見</i>')+'</button>'}).join('');
+ $$('#pick [data-m]').forEach(function(b){b.onclick=function(){closePick();begin(b.dataset.m)}});
+ if(d.showModal)d.showModal();else d.setAttribute('open','');
+ var f=$('.ways .new',d);try{(f?f.parentNode:$('.ways button',d)).focus({preventScroll:true})}catch(e){}
+}
+function closePick(){var d=$('#pick');d.close?d.close():d.removeAttribute('open')}
+$('#other').onclick=openPick;$('#pickX').onclick=closePick;
+$('#skip').onclick=function(){finish(true)};
 var hb=$('#hold');hb.addEventListener('pointerdown',holdOn);['pointerup','pointercancel','lostpointercapture'].forEach(function(n){hb.addEventListener(n,holdOff)});hb.addEventListener('contextmenu',function(e){e.preventDefault()});
 hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();holdOn()}});hb.addEventListener('keyup',holdOff);hb.addEventListener('blur',holdOff);
 window.addEventListener('blur',holdOff);document.addEventListener('visibilitychange',function(){if(document.hidden)holdOff();tl=performance.now()});
