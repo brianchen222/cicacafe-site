@@ -1,0 +1,137 @@
+# 2027 春節禮盒：台北 2027-01-11 起，靜態 HTML 裡的結構化資料（JSON-LD）／meta 價格
+# 從「超早鳥 NT$1,280・priceValidUntil 2027-01-10」自動切成「早鳥 NT$1,480・priceValidUntil 2027-01-25」。
+# 實際替換內容見 .github/scripts/lny-price-0111.mjs（精確字串、冪等、對不上就那一頁不動並讓這個 workflow 失敗）。
+#
+# 怎麼確認：GitHub repo → Actions → 「春節禮盒 1/11 價格切換」，看 1/11 那次執行是綠勾，點進去 Summary 有逐項表格。
+#           失敗時 GitHub 會寄信給 repo 擁有者。
+# 手動預覽：Actions → 這個 workflow → Run workflow（dry_run 預設勾著）→ 只列出要換的地方，不 commit。
+name: 春節禮盒 1/11 價格切換
+
+on:
+  schedule:
+    # GitHub 排程用 UTC（台北 = UTC+8）。GitHub 尖峰時排程可能延遲或漏跑，所以多排三個備援時間；
+    # 腳本冪等，已經切過的備援執行會直接結束。每年 1/10–1/11 都會觸發，但下面有日期檢查，只有 2027 年會動。
+    - cron: '5 16 10 1 *'    # 台北 1/11 00:05（主排程）
+    - cron: '35 16 10 1 *'   # 台北 1/11 00:35（備援）
+    - cron: '5 18 10 1 *'    # 台北 1/11 02:05（備援）
+    - cron: '5 0 11 1 *'     # 台北 1/11 08:05（備援）
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只預覽要換的地方，不 commit（取消勾選＝正式執行，但仍只在台北 2027-01-11～01-25 之間才會動）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: lny-price-switch
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PAGE_URL: https://www.cicacafe.com.tw/gift/lunar-new-year/
+    steps:
+      - name: 檢查日期（台北 2027-01-11～2027-01-25 才執行）
+        id: gate
+        env:
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          today=$(TZ=Asia/Taipei date +%F)
+          echo "台北今天：$today　觸發：${{ github.event_name }}　dry_run：$DRY"
+          if [ "$DRY" = "true" ]; then
+            echo "預覽模式：不看日期，只列出要換的地方。"
+            echo "go=dry" >> "$GITHUB_OUTPUT"
+          elif [[ "$today" < "2027-01-11" || "$today" > "2027-01-25" ]]; then
+            echo "不在 2027-01-11～2027-01-25 之間，什麼都不做。"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.gate.outputs.go != 'no'
+        with:
+          fetch-depth: 0
+
+      - name: 預覽（dry run，不寫檔）
+        if: steps.gate.outputs.go == 'dry'
+        run: node .github/scripts/lny-price-0111.mjs --dry-run
+
+      - name: 切換價格
+        if: steps.gate.outputs.go == 'yes'
+        id: sw
+        run: |
+          set +e
+          node .github/scripts/lny-price-0111.mjs
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || echo "::warning::有頁面對不上，那幾頁沒切換（其他頁照常 commit），本次執行最後會標成失敗。"
+
+      - name: commit 並 push
+        if: steps.gate.outputs.go == 'yes'
+        id: push
+        run: |
+          if git diff --quiet; then
+            echo "沒有要改的（已經切過了）。"
+            echo "pushed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- gift/lunar-new-year/index.html guide/lunar-new-year-coffee-gift-box/index.html guide/lunar-new-year-gift-guide/index.html sitemap.xml
+          git diff --cached --stat
+          git commit -q \
+            -m "lny-price: 1/11 起結構化資料改早鳥價 NT\$1,480（priceValidUntil 2027-01-25）" \
+            -m "由 .github/workflows/lny-price-switch.yml 排程自動執行（.github/scripts/lny-price-0111.mjs）。" \
+            -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "push 被拒（可能剛好有人推了新版），拉最新後重試（第 $i 次）"
+            sleep $((i * 5))
+            git pull --rebase origin main || { git rebase --abort; echo "::error::rebase 衝突，沒推上去"; exit 1; }
+          done
+          echo "::error::push 重試 5 次都失敗"
+          exit 1
+
+      - name: 觸發 GitHub Pages 重建
+        if: steps.push.outputs.pushed == 'yes'
+        run: |
+          sha=$(git rev-parse HEAD)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent \
+            || echo "::warning::Pages build API 呼叫失敗（push 本身通常也會觸發重建，下一步會檢查線上頁面）"
+          for i in $(seq 1 40); do
+            st=$(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '.status+" "+.commit' 2>/dev/null || true)
+            echo "Pages：$st"
+            [[ "$st" == "built $sha" ]] && exit 0
+            [[ "$st" == errored* ]] && { echo "::error::Pages 建置失敗"; exit 1; }
+            sleep 15
+          done
+          echo "::warning::10 分鐘內沒看到 Pages 建好這個 commit，交給下一步檢查線上頁面。"
+
+      - name: 檢查線上頁面已是早鳥價
+        if: steps.push.outputs.pushed == 'yes'
+        run: |
+          for i in $(seq 1 30); do
+            html=$(curl -fsSL -H 'Cache-Control: no-cache' "$PAGE_URL?v=$(date +%s)" || true)
+            if [ -n "$html" ] && ! grep -q '"priceValidUntil": "2027-01-10"' <<<"$html" && ! grep -q '超早鳥價（76 折）' <<<"$html" && grep -q '"priceValidUntil": "2027-01-25"' <<<"$html"; then
+              echo "✅ 線上春節頁的結構化資料已是早鳥 NT\$1,480（priceValidUntil 2027-01-25）"
+              exit 0
+            fi
+            echo "線上頁面還是舊版，30 秒後再看（第 $i 次）"
+            sleep 30
+          done
+          echo "::error::15 分鐘後線上頁面仍是超早鳥價"
+          exit 1
+
+      - name: 有頁面沒切換就標成失敗
+        if: steps.gate.outputs.go == 'yes' && steps.sw.outputs.code != '0'
+        run: |
+          echo "::error::有頁面文字對不上、沒有切換，請看「切換價格」那一步的明細，手動處理那幾頁。"
+          exit 1
