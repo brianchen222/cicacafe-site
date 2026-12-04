@@ -1418,6 +1418,21 @@ html:not(.sx-js) .sx-line,html:not(.sx-js) #sx-ch,html:not(.sx-js) .sx-unbox,htm
 html:not(.sx-js) .sx-stage,html:not(.sx-js) #sx-artbox,html:not(.sx-js) #sx-beans,html:not(.sx-js) #sx-cup,html:not(.sx-js) #sx-boxC,html:not(.sx-js) #sx-white,html:not(.sx-js) .sx-cue,html:not(.sx-js) .sx-rings,html:not(.sx-js) .sx-glow,html:not(.sx-js) #sx-drop,html:not(.sx-js) #sx-boxE,html:not(.sx-js) .sx-track{display:none}
 html:not(.sx-js) #sx-boxO,html:not(.sx-js) .sx-pane .sx-pk,html:not(.sx-js) #sx-stone,html:not(.sx-js) #sx-oils,html:not(.sx-js) #sx-bag{position:relative;width:min(80%,420px);opacity:1}
 </style>
+<style id="sx-bgm-css">
+/* 背景配樂開關（右上、選單下方） */
+.sx-bgm{position:fixed;z-index:60;top:calc(var(--sx-top,64px) + 12px);right:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 13px;margin:0;border-radius:999px;border:1px solid rgba(26,18,20,.16);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#1a1214;font:500 13px/1 'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 16px rgba(26,18,20,.10);-webkit-tap-highlight-color:transparent}
+.sx-bgm:focus-visible{outline:3px solid #7c4a4f;outline-offset:3px}
+.sx-bgm i{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.sx-bgm i b{display:block;width:3px;height:5px;border-radius:1px;background:currentColor}
+.sx-bgm.on i b{animation:sxeq 1.1s ease-in-out infinite}
+.sx-bgm.on i b:nth-child(2){animation-delay:-.45s}.sx-bgm.on i b:nth-child(3){animation-delay:-.8s}
+.sx-bgm.busy{opacity:.65}
+/* 離開首屏後縮成圓形小圖示，少擋內容 */
+.sx-bgm.mini{width:40px;padding:0;justify-content:center}.sx-bgm.mini span{display:none}
+@keyframes sxeq{0%,100%{height:4px}50%{height:14px}}
+@media (max-width:760px){.sx-bgm{top:calc(var(--sx-top,64px) + 10px);right:12px;height:34px;padding:0 12px 0 10px;font-size:12px;gap:6px}.sx-bgm i{height:12px}.sx-bgm.mini{width:34px;padding:0}}
+@media (prefers-reduced-motion:reduce){.sx-bgm.on i b{animation:none;height:10px}}
+</style>
 </head>
 <body data-phase="sale">
 <script>(function(){var t=new Date(Date.now()+288e5).toISOString().slice(0,10);document.body.dataset.phase=t<"2026-11-10"?"teaser":"sale"})();</script>
@@ -2120,6 +2135,46 @@ $('skip').addEventListener('click',function(ev){ev.preventDefault();var s=S('con
 function boot(){layout();draw(true)}
 boot();addEventListener('load',boot);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(boot);
 window.__sxDraw=boot;
+})();
+</script>
+<script id="sx-bgm">
+/* 背景配樂（2026-12-04）：與〈一杯，敬你〉同一首——Pixabay〈Enchanted Garden〉Vadim_Makes_Sound（Pixabay Content License），檔案共用 blessing/audio/bgm.mp3。
+   預設不出聲（這頁有人在辦公室看）：按右上角「播放配樂」才開始；開過的人下次來，點畫面任一處就接著播。會記住開／關。
+   從頭播，之後在 A→B 樂段無縫循環；關掉是淡出暫停、再開從原處接著；切到別的分頁自動暫停。
+   事件：bgm_toggle（state: on／off）——要進 GA4 需在 GTM 的 LNY 互動事件觸發條件加上這個事件名。 */
+(function(){
+ var A=window.AudioContext||window.webkitAudioContext;if(!A||!window.fetch||!document.body)return;
+ var K='cc_lny_bgm',SRC='blessing/audio/bgm.mp3',VOL=.35,C=null,buf=null,src=null,g=null,loading=false,on=false,want=false;
+ try{want=localStorage.getItem(K)==='1'}catch(e){}
+ var b=document.createElement('button');b.type='button';b.className='sx-bgm';
+ b.innerHTML='<i aria-hidden="true"><b></b><b></b><b></b></i><span></span>';document.body.appendChild(b);
+ function ui(){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.lastChild.textContent=on?'配樂播放中':'播放配樂';b.setAttribute('aria-label',on?'關閉背景配樂':'播放背景配樂');b.title=on?'關閉配樂':'播放配樂'}
+ function ev(st){try{if(typeof window.gtag==='function')window.gtag('event','bgm_toggle',{state:st,page_type:'lny_2027'})}catch(e){}}
+ function ctx(){if(!C){C=new A();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}if(C.state!=='running'){try{C.resume()}catch(e){}}}
+ function fade(to,t){if(!g)return;g.gain.cancelScheduledValues(C.currentTime);g.gain.setValueAtTime(Math.max(g.gain.value,.0001),C.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(to,.0001),C.currentTime+t)}
+ function start(){
+  if(!on)return;
+  if(src){if(C.state!=='running')C.resume();fade(VOL,1.2);return}
+  if(!buf){if(loading)return;loading=true;b.classList.add('busy');
+   fetch(SRC).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return new Promise(function(y,n){C.decodeAudioData(a,y,n)})})
+    .then(function(x){buf=x;loading=false;b.classList.remove('busy');start()})
+    .catch(function(){loading=false;b.classList.remove('busy');on=false;ui()});return}
+  src=C.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=40.7;src.loopEnd=95.0398;
+  g=C.createGain();g.gain.setValueAtTime(.0001,C.currentTime);g.gain.exponentialRampToValueAtTime(VOL,C.currentTime+2.4);
+  src.connect(g);g.connect(C.destination);src.start(0,0);
+ }
+ function set(x,quiet){on=x;try{localStorage.setItem(K,x?'1':'0')}catch(e){}ui();
+  if(x){ctx();start()}else if(C){fade(.0001,.6);setTimeout(function(){if(!on&&C)C.suspend()},700)}
+  if(!quiet)ev(x?'on':'off')}
+ b.addEventListener('click',function(){set(!on)});
+ /* 之前開過配樂的人：第一次點畫面（不論點哪裡）就接著播 */
+ if(want){var go=function(e){if(e.target&&e.target.closest&&e.target.closest('.sx-bgm'))return;rm();set(true,true)},
+  rm=function(){['click','keydown'].forEach(function(n){document.removeEventListener(n,go,true)})};
+  ['click','keydown'].forEach(function(n){document.addEventListener(n,go,true)})}
+ var tk=false;function mini(){tk=false;b.classList.toggle('mini',window.scrollY>window.innerHeight*.5)}
+ window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(mini)}},{passive:true});mini();
+ document.addEventListener('visibilitychange',function(){if(!C)return;if(document.hidden)C.suspend();else if(on)C.resume()});
+ ui();
 })();
 </script>
 </body>
