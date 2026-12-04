@@ -758,7 +758,7 @@ function stepCatch(now,dt){
  cup(g.cup,cy,s,g.liq);
  g.parts=g.parts.filter(function(p){var y0=p.y;p.x+=p.vx*dt;p.vy+=p.g*dt;p.y+=p.vy*dt;p.r+=dt*3;
   if(y0<cy+10&&p.y>=cy+10&&Math.abs(p.x-g.cup)<(wide?112:64)){g.got=Math.min(6,g.got+1);Snd.play('got',g.got-1);g.liq.e=1.4;splash(p.x,cy+8,9,s);buzz(14);for(var i=0;i<8;i++)sky.p.push({x:p.x,y:cy,vx:Math.cos(i*.8)*90,vy:Math.sin(i*.8)*90-40,l:.6,t:0,c:i%2?'#fff':'#F6C667',r:2.2,g:120});
-   if(g.got>=6){say('好運，滿了','');cheer(5);setTimeout(function(){Snd.play('full')},180);end(1200)}else say($('#say h2').textContent,'接到 '+g.got+'，還差 '+(6-g.got));return false}
+   if(g.got>=6){say('好運，接住了','');cheer(5);setTimeout(function(){Snd.play('full')},180);end(1200)}else say($('#say h2').textContent,'接到 '+g.got+' 個，還差 '+(6-g.got)+' 個');return false}
   if(p.y>H+30)return false;item(p.k,p.x,p.y,p.r,wide?1.15:.92);return true});
 }
 function moveCup(x){if(st.mode!=='catch'||g.done)return;g.started=true;g.tx=clamp(x,wide?W*.46:55,W-(wide?100:62))}
