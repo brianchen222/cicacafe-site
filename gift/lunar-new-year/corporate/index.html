@@ -294,6 +294,13 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .closing .dual{justify-content:center}
 
 .offseason{background:var(--ink);color:var(--white);padding:44px 0}
+#offseason.offseason{background:var(--panel);color:var(--ink);padding:34px 0;border-bottom:1px solid var(--line)}
+#offseason .os-h{font-size:clamp(19px,2.3vw,25px);font-weight:500;letter-spacing:1px;line-height:1.5;margin:0 0 6px;color:var(--ink)}
+#offseason .os-p{margin:0 0 18px;color:var(--ink-60);font-size:15px;line-height:1.7}
+#offseason .os-row{display:flex;flex-wrap:wrap;gap:12px}
+#offseason .os-row a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-size:14.5px;letter-spacing:1px;text-decoration:none;border:1.5px solid var(--ink)}
+#offseason .os-a{background:var(--ink);color:#fff}
+#offseason .os-b{background:transparent;color:var(--ink)}
 .sitefooter{background:var(--ink);color:var(--ink-40);padding:56px 0;font-size:13px;line-height:1.9;border-top:1px solid #222}
 .sitefooter a{color:var(--white);text-decoration:none}
 .sitefooter .row{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px;letter-spacing:1.3px}
@@ -718,6 +725,21 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
       })
       .catch(function(){btn.disabled=false;say('連線失敗，請稍後再試，或改用上方 LINE／Email／電話聯絡我們。','err')});
   });
+})();
+</script>
+<script id="lny-corp-off">
+/* 2027 春節企業方案檔期結束（台北時間 1/26 起，與個人頁同一天）：頁首加截止說明、春節詢價改成全年企業送禮與加 LINE、春節賀卡示意圖表單收起。
+   截止文字由程式寫入，平常不出現在 HTML 原始碼，避免被 AI／搜尋引擎讀成「已結束」。要改日期只改 END。 */
+(function(){
+ var END='2027-01-25',d=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);if(d<=END)return;
+ var L='https://line.me/R/ti/p/@cicacafe',Q=function(c){return document.querySelectorAll(c)};
+ var bn=document.createElement('section');bn.className='offseason';bn.id='offseason';
+ bn.innerHTML='<div class="wrap"><p class="os-h">2027 春節企業方案已於 1/25 截止受理，2027 年 11 月見。</p><p class="os-p">其他時節的企業送禮需求，請看全年企業送禮方案，或加 LINE 詢問。</p><div class="os-row"><a class="os-a" href="/gift/corporate/">看全年企業送禮方案</a><a class="os-b" href="'+L+'" target="_blank" rel="noopener">加 LINE 好友</a></div></div>';
+ var hero=document.querySelector('section.hero');if(hero)hero.parentNode.insertBefore(bn,hero);
+ Q('a[href^="https://line.me/R/oaMessage/@cicacafe"]').forEach(function(a){a.href=L;a.textContent='加 LINE 好友'});
+ var h=document.querySelector('.hero a[href="#lny"]');if(h){h.href='/gift/corporate/';h.textContent='看全年企業送禮方案'}
+ Q('a[href^="mailto:service@cica.com.tw"]').forEach(function(a){a.href='mailto:service@cica.com.tw?subject='+encodeURIComponent('企業送禮詢價')});
+ var lm=document.getElementById('logo-mockup');if(lm)lm.style.display='none';
 })();
 </script>
 </body></html>

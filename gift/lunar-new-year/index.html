@@ -1890,6 +1890,7 @@ if(matchMedia('(max-width:760px)').matches){
   if(dh){toLine(dh);dh.querySelector('p').textContent='2027 年節禮盒已結束訂購。加 LINE 好友，下次開賣第一時間通知你。';dh.querySelector('.sx-go').textContent='加 LINE 好友'}
   if(dk){toLine(dk);dk.querySelector('p').textContent='企業春節送禮，加 LINE 好友，下次方案開放時通知你。';dk.querySelector('.sx-go').textContent='加 LINE 好友'}
   toLine(q('#mcta .m-b2c'),'加 LINE 好友');hide(q('#mcta .m-b2b'));
+  document.querySelectorAll('a[href="corporate/#lny"]').forEach(function(a){a.setAttribute('href','corporate/')});
   document.querySelectorAll('a[href*="cicacafe-2027%E7%BE%8A"]').forEach(function(a){if(!a.children.length)toLine(a,'加 LINE 好友')});
  })();
  if(!$('prNow'))return;
