@@ -773,7 +773,7 @@ function paintTear(){
 }
 function setTear(t){if(g.done)return;var o=g.tear;g.tear=Math.min(290,Math.max(g.tear,t));$('#tear').classList.remove('wig');if(g.tear>o+1)Snd.play('tear',Math.min(1,.4+(g.tear-o)/18),.035);
  if(!calm&&g.tear>o+2){var k=$('#knob').getBoundingClientRect(),c=cv.getBoundingClientRect();for(var i=0;i<3;i++)S.drops.push({x:k.left-c.left+20,y:k.top-c.top+10,vx:(Math.random()-.5)*160,vy:-40-Math.random()*140,t:0,l:.7,r:1.5+Math.random()*2,c:['#F6C667','#fff','#B98D89'][i]})}
- if(g.tear>=272){g.tear=290;paintTear();$('#tear').classList.add('torn');g.torn=T;Snd.play('open');g.drag=false;say('打開就是年','');buzz([20,30,50]);end(1500);return}paintTear();if(g.tear>20)say($('#say h2').textContent,'露出一點顏色了，繼續')}
+ if(g.tear>=272){g.tear=290;paintTear();$('#tear').classList.add('torn');g.torn=T;Snd.play('open');g.drag=false;say('打開，\n就是羊年的豐饒。','');buzz([20,30,50]);end(1500);return}paintTear();if(g.tear>20)say($('#say h2').textContent,'露出一點顏色了，繼續')}
 
 /* ---------- 祝福卡 ---------- */
 var pics={};

@@ -1336,6 +1336,7 @@ details.more{margin-top:0}
 .sx-buy{opacity:0}
 .sx-buy .sx-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sx-buy small{display:block;font-size:13.5px;color:var(--sx-ink2)}
+.sx-endmsg{font-size:17px;font-weight:500}
 
 /* 二、兩杯（#unboxing） */
 #unboxing.sx-act{height:260vh}
@@ -1464,7 +1465,7 @@ html:not(.sx-js) #sx-boxO,html:not(.sx-js) .sx-pane .sx-pk,html:not(.sx-js) #sx-
     <p class="sx-meta"><span data-pr="tier">超早鳥價</span><span data-pr="until">至 1/10</span></p>
    </div>
    <div class="sx-row"><a class="sx-btn sx-fill" href="#products">個人送禮・預購</a><a class="sx-btn sx-ghost" href="corporate/#lny" target="_blank" rel="noopener">企業採購・報價</a></div>
-   <p class="sx-links"><a class="sx-skip" href="#products" id="sx-skip">直接看禮盒內容 ↓</a><a href="https://line.me/R/ti/p/@cicacafe" target="_blank" rel="noopener">加 LINE 收超早鳥 1/10 截止提醒 →</a></p>
+   <p class="sx-links"><a class="sx-skip" href="#products" id="sx-skip">直接看禮盒內容 ↓</a><a href="https://line.me/R/ti/p/@cicacafe" target="_blank" rel="noopener" data-pr="line">加 LINE 收超早鳥 1/10 截止提醒 →</a></p>
   </div></div>
   <div class="sx-abs sx-cue" id="sx-cue" aria-hidden="true">往下捲，它就開始倒<i></i></div>
   <h2 class="sx-abs" id="sx-ch">以豐饒之角，慶賀羊年如意</h2>
@@ -1522,7 +1523,7 @@ html:not(.sx-js) #sx-boxO,html:not(.sx-js) .sx-pane .sx-pk,html:not(.sx-js) #sx-
       </div>
       <div class="product">
         <h3>CICACAFE<span>過年禮盒</span></h3>
-        <p class="meaning">撕開就能沖，打開就是年。</p>
+        <p class="meaning">撕開就能沖，打開，就是羊年的豐饒。</p>
         <div class="pricebox">
           <div class="pr-main"><span class="now"><small>NT$</small><span id="prNow">1,280</span></span><s id="prList">原價 NT$1,680</s></div>
           <p class="pr-meta"><b id="prTier">超早鳥價</b><i></i><span id="prOff">76 折</span><i></i><span id="prUntil">至 1/10</span><i></i>限量 1,000 份</p>
@@ -1868,16 +1869,29 @@ if(matchMedia('(max-width:760px)').matches){
 /* 價格分段自動切換（台北時間）：超早鳥 11/10–1/10 NT$1,280（76 折）→ 早鳥 1/11–1/25 NT$1,480（88 折）→ 1/25 最後訂購日後顯示「本檔期訂購已截止」
    （最後出貨 1/29）。要改日期或價格只改下面 tiers 這一處 */
 (function(){
- var tiers=[{end:'2027-01-10',p:'1,280',t:'超早鳥價',off:'76 折',until:'至 1/10',next:'1/11–1/25 早鳥價 NT$1,480（88 折）'},
-            {end:'2027-01-25',p:'1,480',t:'早鳥價',off:'88 折',until:'至 1/25 最後訂購日',next:''},
-            {end:'9999-12-31',p:'1,680',t:'',off:'',until:'',next:'',meta:'本檔期訂購已截止'}];
- var d=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),T=tiers.filter(function(x){return d<=x.end})[0];
+ var tiers=[{end:'2027-01-10',p:'1,280',t:'超早鳥價',off:'76 折',until:'至 1/10',next:'1/11–1/25 早鳥價 NT$1,480（88 折）',line:'加 LINE 收超早鳥 1/10 截止提醒 →',rv:'超早鳥價 NT$1,280 只到 1/10。加 LINE，截止前提醒你一次。'},
+            {end:'2027-01-25',p:'1,480',t:'早鳥價',off:'88 折',until:'至 1/25 最後訂購日',next:'',line:'加 LINE 收 1/25 最後訂購日提醒 →',rv:'早鳥價 NT$1,480 到 1/25 最後訂購日。加 LINE，截止前提醒你一次。'},
+            {end:'9999-12-31',p:'1,680',t:'',off:'',until:'',next:'',meta:'本檔期訂購已截止',line:'',rv:'2027 年節禮盒已結束訂購。加 LINE，下次開賣第一時間通知你。'}];
+ var d=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),T=tiers.filter(function(x){return d<=x.end})[0];window.lnyTier=T;
  function $(i){return document.getElementById(i)}
  /* 1/25 最後訂購日過後才顯示檔期結束橫幅；文字由這裡寫入，平常不出現在 HTML 原始碼，避免被 AI／搜尋引擎讀成「已結束」 */
  if(!T.t&&$('offseason')){$('offseasonMsg').textContent='2027 年節禮盒已結束訂購，2027 年 11 月見。';$('offseason').hidden=false}
  /* 捲動版：hero、開盒、送給誰三處價格跟著同一組 tiers 走；檔期結束時隱藏 */
- document.querySelectorAll('[data-pr]').forEach(function(el){var x=el.getAttribute('data-pr');el.textContent=x==='now'?T.p:x==='tier'?T.t:x==='until'?T.until:el.textContent});
+ document.querySelectorAll('[data-pr]').forEach(function(el){var x=el.getAttribute('data-pr');if(x==='line'&&!T.line){el.style.display='none';return}el.textContent=x==='now'?T.p:x==='tier'?T.t:x==='until'?T.until:x==='line'?T.line:el.textContent});
  if(!T.t)document.querySelectorAll('[data-pr-sale]').forEach(function(el){el.hidden=true});
+ /* 1/26 起（檔期結束）：捲動段、手機底部列、導覽列與商品區的購買／洽詢鈕，全部改成「加 LINE 好友」，不再連到已截止的商城頁與企業報價 */
+ if(!T.t)(function(){
+  var L='https://line.me/R/ti/p/@cicacafe',q=function(c){return document.querySelector(c)};
+  function toLine(a,txt){if(!a)return;a.href=L;a.target='_blank';a.rel='noopener';if(txt)a.textContent=txt}
+  function hide(a){if(a)a.style.display='none'}
+  toLine(q('.sx-hero .sx-fill'),'加 LINE 好友，下次開賣通知你');hide(q('.sx-hero .sx-ghost'));
+  var b=$('sx-buy');if(b){b.hidden=false;b.innerHTML='<p class="sx-endmsg">2027 年節禮盒已結束訂購，2027 年 11 月見。</p><div class="sx-row"><a class="sx-btn sx-fill" href="'+L+'" target="_blank" rel="noopener">加 LINE 好友，下次開賣通知你</a></div>'}
+  var dh=q('.sx-dh'),dk=q('.sx-dk');
+  if(dh){toLine(dh);dh.querySelector('p').textContent='2027 年節禮盒已結束訂購。加 LINE 好友，下次開賣第一時間通知你。';dh.querySelector('.sx-go').textContent='加 LINE 好友'}
+  if(dk){toLine(dk);dk.querySelector('p').textContent='企業春節送禮，加 LINE 好友，下次方案開放時通知你。';dk.querySelector('.sx-go').textContent='加 LINE 好友'}
+  toLine(q('#mcta .m-b2c'),'加 LINE 好友');hide(q('#mcta .m-b2b'));
+  document.querySelectorAll('a[href*="cicacafe-2027%E7%BE%8A"]').forEach(function(a){if(!a.children.length)toLine(a,'加 LINE 好友')});
+ })();
  if(!$('prNow'))return;
  $('prNow').textContent=T.p;
  var meta=$('prTier').parentNode;
@@ -1927,7 +1941,7 @@ document.querySelectorAll('.dm-dl').forEach(function(a){a.addEventListener('clic
   setTimeout(function(){
     var sale=document.body.getAttribute('data-phase')==='sale';
     var d=document.createElement('div');d.className='rv-tip';d.setAttribute('role','dialog');d.setAttribute('aria-label','開賣提醒');
-    d.innerHTML='<button class="rv-x" type="button" aria-label="關閉">×</button><b>'+(sale?'還在比較嗎？':'歡迎回來！')+'</b>'+(sale?'超早鳥價 NT$1,280 只到 1/10。加 LINE，截止前提醒你一次。':'豐饒慶賀 11/10 開賣。加 LINE，開賣當天第一時間通知你。')+'<br><a class="rv-go" href="https://line.me/R/ti/p/@cicacafe" target="_blank" rel="noopener">加 LINE 收提醒</a>';
+    d.innerHTML='<button class="rv-x" type="button" aria-label="關閉">×</button><b>'+(sale&&!(window.lnyTier&&!window.lnyTier.t)?'還在比較嗎？':'歡迎回來！')+'</b>'+(sale?((window.lnyTier&&window.lnyTier.rv)||'超早鳥價 NT$1,280 只到 1/10。加 LINE，截止前提醒你一次。'):'豐饒慶賀 11/10 開賣。加 LINE，開賣當天第一時間通知你。')+'<br><a class="rv-go" href="https://line.me/R/ti/p/@cicacafe" target="_blank" rel="noopener">加 LINE 收提醒</a>';
     document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
     try{sessionStorage.setItem(KS,'1')}catch(e){}
     ev('return_prompt_view',{visit_count:n,phase:sale?'sale':'teaser'});
